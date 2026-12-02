@@ -6,10 +6,13 @@ name: ci
 on:
   push:
   pull_request:
+  workflow_dispatch:
 
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
+    env:
+      ORDERFLOW_VARIANT: '2'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4

@@ -85,3 +85,10 @@ cd tests/OrderFlow.Domain.Tests && dotnet stryker
 ```
 
 Release 1.2 added `tests/OrderFlow.Domain.Tests` and the completed CI workflow. Release 1.1 added the Outbox page and `GET /api/outbox`, the request log with error ids and `GET /api/log`, `POST /api/test/reset` and the *Reset demo data* button, the Support inbox (manager) and five more demo orders. See `kit/PRODUCT.md`.
+
+## Laboratory 5 submission materials
+
+- `Lab5_Асмукович_2.docx` — formatted report for variant 2.
+- `reports/orderflow_manual_run.txt` — manual OrderFlow API and request-log evidence.
+- `docs/lab5_pillars.md` — four-pillar suite assessment and mutation results.
+- `docs/lab5_tdd_git_log.txt` — TDD branch commit history.

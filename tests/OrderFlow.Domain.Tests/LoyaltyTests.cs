@@ -29,4 +29,12 @@ public class LoyaltyTests
 
         points.Should().Be(2);
     }
+
+    [Fact]
+    public void A_net_amount_below_one_full_step_earns_no_points()
+    {
+        int points = Loyalty.PointsFor(QuoteAt(Policy.Loyalty.PointsStep - 0.01m), CustomerTier.Regular, false, Policy.Loyalty);
+
+        points.Should().Be(0);
+    }
 }

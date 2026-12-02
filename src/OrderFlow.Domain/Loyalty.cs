@@ -13,6 +13,9 @@ public static class Loyalty
 {
     public static int PointsFor(Quote quote, CustomerTier tier, bool promoApplied, LoyaltyRules rules)
     {
+        if (promoApplied)
+            return 0;
+
         int points = (int)(quote.Net / rules.PointsStep);
         return tier == CustomerTier.VIP ? points * rules.VipMultiplier : points;
     }

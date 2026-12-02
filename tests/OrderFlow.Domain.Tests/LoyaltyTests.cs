@@ -61,4 +61,12 @@ public class LoyaltyTests
 
         points.Should().Be(500);
     }
+
+    [Fact]
+    public void The_points_cap_is_applied_after_the_vip_multiplier()
+    {
+        int points = Loyalty.PointsFor(QuoteAt(3_380m), CustomerTier.VIP, false, Policy.Loyalty);
+
+        points.Should().Be(500);
+    }
 }

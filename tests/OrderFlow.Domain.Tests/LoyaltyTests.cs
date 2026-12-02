@@ -45,4 +45,12 @@ public class LoyaltyTests
 
         points.Should().Be(6);
     }
+
+    [Fact]
+    public void Earning_the_promo_rate_disables_loyalty_points()
+    {
+        int points = Loyalty.PointsFor(QuoteAt(100m), CustomerTier.VIP, promoApplied: true, Policy.Loyalty);
+
+        points.Should().Be(0);
+    }
 }

@@ -11,6 +11,9 @@ public sealed class LoyaltyRules
 /// <summary>Computes the loyalty points earned by a quote.</summary>
 public static class Loyalty
 {
-    public static int PointsFor(Quote quote, CustomerTier tier, bool promoApplied, LoyaltyRules rules) =>
-        (int)(quote.Net / rules.PointsStep);
+    public static int PointsFor(Quote quote, CustomerTier tier, bool promoApplied, LoyaltyRules rules)
+    {
+        int points = (int)(quote.Net / rules.PointsStep);
+        return tier == CustomerTier.VIP ? points * rules.VipMultiplier : points;
+    }
 }

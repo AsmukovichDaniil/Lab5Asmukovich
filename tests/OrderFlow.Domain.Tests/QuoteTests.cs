@@ -127,6 +127,16 @@ public class QuoteVolumeRateTests                                               
 
 public class QuotePromoCodeTests                                                       // rule 4
 {
+    [Fact]
+    public void A_promo_code_with_mixed_case_and_spaces_increases_the_customer_quote()
+    {
+        var lines = Orders.Lines(("Desk lamp", 300m, 1));
+
+        Quote quote = Quoting.Calculate(lines, CustomerTier.Regular, " welcome ", isFirstOrder: true, Policy.Rules);
+
+        quote.Discount.Should().Be(15m, "the eligible customer receives the 5 % promo discount on 300");
+    }
+
     [Theory]
     [InlineData("WELCOME", true)]                                                  // T22
     [InlineData("welcome", true)]                                                  // T23 letter case

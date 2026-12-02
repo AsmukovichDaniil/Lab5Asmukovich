@@ -4,11 +4,21 @@ namespace OrderFlow.Domain.Tests;
 
 public class LoyaltyTests
 {
+    private static Quote QuoteAt(decimal net) => new(net, 0m, net, 0, 0m, 0m, net);
+
     [Fact]
     public void An_empty_quote_earns_no_points()
     {
         int points = Loyalty.PointsFor(default, CustomerTier.Regular, promoApplied: false, Policy.Loyalty);
 
         points.Should().Be(0);
+    }
+
+    [Fact]
+    public void A_regular_customer_earns_one_point_for_one_full_step()
+    {
+        int points = Loyalty.PointsFor(QuoteAt(Policy.Loyalty.PointsStep), CustomerTier.Regular, false, Policy.Loyalty);
+
+        points.Should().Be(1);
     }
 }

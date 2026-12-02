@@ -69,4 +69,12 @@ public class LoyaltyTests
 
         points.Should().Be(500);
     }
+
+    [Fact]
+    public void A_negative_net_amount_is_rejected_as_a_contract_violation()
+    {
+        Action act = () => Loyalty.PointsFor(QuoteAt(-0.01m), CustomerTier.Regular, false, Policy.Loyalty);
+
+        act.Should().Throw<ArgumentOutOfRangeException>().WithParameterName("quote");
+    }
 }

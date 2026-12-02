@@ -21,4 +21,12 @@ public class LoyaltyTests
 
         points.Should().Be(1);
     }
+
+    [Fact]
+    public void Only_full_steps_count_when_the_net_amount_has_a_remainder()
+    {
+        int points = Loyalty.PointsFor(QuoteAt(59.99m), CustomerTier.Regular, false, Policy.Loyalty);
+
+        points.Should().Be(2);
+    }
 }

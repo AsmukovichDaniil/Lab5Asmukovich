@@ -37,4 +37,12 @@ public class LoyaltyTests
 
         points.Should().Be(0);
     }
+
+    [Fact]
+    public void A_vip_multiplies_the_regular_points_by_the_variant_factor()
+    {
+        int points = Loyalty.PointsFor(QuoteAt(40m), CustomerTier.VIP, false, Policy.Loyalty);
+
+        points.Should().Be(6);
+    }
 }

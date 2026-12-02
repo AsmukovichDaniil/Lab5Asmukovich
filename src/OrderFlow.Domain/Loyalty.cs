@@ -12,5 +12,5 @@ public sealed class LoyaltyRules
 public static class Loyalty
 {
     public static int PointsFor(Quote quote, CustomerTier tier, bool promoApplied, LoyaltyRules rules) =>
-        quote.Net >= rules.PointsStep ? 1 : 0;
+        (int)(quote.Net / rules.PointsStep);
 }

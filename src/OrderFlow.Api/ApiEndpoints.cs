@@ -186,6 +186,9 @@ public static class ApiEndpoints
             foreach (var l in req.Lines ?? [])
             {
                 var product = await store.GetProductAsync(l.ProductId) ?? throw new NotFoundException("Product not found.");
+                // Quantity is external request data: reject it at the HTTP boundary before it reaches Basket's precondition.
+                if (l.Quantity is < 1 or > 100)
+                    return BadRequest($"The quantity of {product.Name} must be between 1 and 100.");
                 basket.Add(product, l.Quantity);
             }
             bool isFirstOrder = await store.CountPlacedOrdersAsync(customerId, 0, clock.UtcNow) == 0;

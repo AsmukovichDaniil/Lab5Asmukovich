@@ -88,7 +88,11 @@ Release 1.2 added `tests/OrderFlow.Domain.Tests` and the completed CI workflow. 
 
 ## Laboratory 5 submission materials
 
-- `Lab5_Асмукович_2.docx` — formatted report for variant 2.
-- `reports/orderflow_manual_run.txt` — manual OrderFlow API and request-log evidence.
-- `docs/lab5_pillars.md` — four-pillar suite assessment and mutation results.
-- `docs/lab5_tdd_git_log.txt` — TDD branch commit history.
+This repository is currently private. Grant your instructor access or change the visibility before submitting.
+
+- [Formatted report for variant 2](Lab5_Асмукович_2.docx)
+- [Manual OrderFlow API and request-log evidence](reports/orderflow_manual_run.txt)
+- [Four-pillar assessment and mutation results](docs/lab5_pillars.md)
+- [TDD branch commit history](docs/lab5_tdd_git_log.txt)
+- [Successful CI run on `main`](https://github.com/AsmukovichDaniil/Lab5Asmukovich/actions/runs/46990993055)
+- [Successful CI run on `lab5-loyalty`](https://github.com/AsmukovichDaniil/Lab5Asmukovich/actions/runs/46990987299)

@@ -53,4 +53,12 @@ public class LoyaltyTests
 
         points.Should().Be(0);
     }
+
+    [Fact]
+    public void A_regular_quote_does_not_exceed_the_points_cap()
+    {
+        int points = Loyalty.PointsFor(QuoteAt(10_020m), CustomerTier.Regular, false, Policy.Loyalty);
+
+        points.Should().Be(500);
+    }
 }
